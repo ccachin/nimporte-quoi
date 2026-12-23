@@ -1,0 +1,32 @@
+# PlatformIO : dépendances et builds locaux
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+*.elf
+*.hex
+*.bin
+*.map
+
+# IDE et fichiers système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Environnements, secrets et logs
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+secrets.h
+include/secrets.h
+*.pem
+*.key
+*.log
+
+# Archives de versions exportées
+nimporte-quoi-v*.zip

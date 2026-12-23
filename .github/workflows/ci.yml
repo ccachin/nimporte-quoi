@@ -1,0 +1,28 @@
+name: Vérification du firmware
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+      - name: Tests natifs C++
+        run: |
+          g++ -std=c++11 -Wall -Wextra -Iinclude src/content.cpp tests/native.cpp -o /tmp/nq-test
+          /tmp/nq-test
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Installer PlatformIO
+        run: python -m pip install platformio
+      - name: Compiler le firmware
+        run: pio run -e ttgo_t5
